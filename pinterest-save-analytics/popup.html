@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pinterest save analytics</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="container">
+    <h1>pinterest save analytics</h1>
+    <div id="summary"></div>
+    <canvas id="chartCanvas" width="350" height="200" aria-label="Daily save chart"></canvas>
+    <table id="dailyTable" aria-label="Daily summary">
+      <thead>
+        <tr><th>Day</th><th>Date</th><th>Added</th><th>Removed</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <table id="eventTable" aria-label="Detailed events">
+      <thead>
+        <tr><th>Date</th><th>Time</th><th>Board</th><th>Change</th><th>Type</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">This dashboard is private. All data is stored locally in your browser. Visit your boards page and click “Count Pins” to update.</p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

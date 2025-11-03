@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Pinterest Saves Analytics",
+  "description": "Track and visualize your Pinterest saving activity over time with a personal dashboard.",
+  "version": "1.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    // Grant the extension access to all subdomains of pinterest.com so it
+    // functions on both www.pinterest.com and pinterest.com. The wildcard
+    // covers additional subdomains should Pinterest introduce them in the
+    // future.
+    "https://*.pinterest.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        // Match both the bare domain and www subdomain for boards and saved
+        // pages. The trailing * ensures that the script runs on pages
+        // regardless of any additional path segments or query strings.
+        "https://*.pinterest.com/*/_saved/*",
+        "https://*.pinterest.com/*/_boards/*",
+        "https://*.pinterest.com/*/_profile/*",
+        "https://*.pinterest.com/*/_saved",
+        "https://*.pinterest.com/*/_boards",
+        "https://*.pinterest.com/*/_profile"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Pinterest Analytics",
+    "default_popup": "popup.html"
+  }
+}
